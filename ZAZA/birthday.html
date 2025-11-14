@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You Did It!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>You're In! Happy Birthday! ❤️</h1>
+        
+        <div class="message">
+            <h2>To my favorite person,</h2>
+            <p>
+                even though we are far apart today, my heart is right there with you. i miss your smile your hugs and the way you make everything better just by being near. every moment spent with you is magical. i pray your day is filled with laughter, joy and all the things that make you happy. like you said even tough we tend to not make birthdays a big deal it is and each one should be celebrated, i may not be there to celebrate in person but im sending you a million kisses and the biggest virtual hug ever, heres to more love zaza, more memories and a future where distance is just a word. i love you more than words could say youve been part of a blessing to me and to others around you im proud to call you mine. Happy birthday ZAZA
+            </p>
+            <p>Love, akira</p>
+        </div>
+
+        <h2>Our Relationship::Dashboard</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Days Together</h3>
+                <span class="stat-number">186</span>
+            </div>
+            <div class="stat-card">
+                <h3>connection status:</h3>
+                <span class="stat-number">stable & secure</span>
+            </div>
+            <div class="stat-card">
+                <h3>Times this lady has felt loved, cherished and admired by you</h3>
+                <span class="stat-number">♾️</span>
+            </div>
+            <div class="stat-card">
+                <h3>Love Deployment</h3>
+                <span class="stat-number">100%</span>
+            </div>
+        </div>
+
+        <h2>Redeemable Voucher</h2>
+        <div class="coupon-grid">
+            <div class="coupon">
+                <h3>VOUCHER</h3>
+                <p>Redeem for: <strong>1 Home-Cooked Meal</strong> (of your choice)</p>
+            </div>
+        </div>
+
+        <h2>A Put Together Soundtrack ❤️</h2>
+        <div class="spotify-embed">
+            <iframe style="border-radius:12px" 
+src="https://open.spotify.com/playlist/5YEXFozUPopQyREjs9oM34?si=qrLGcYtqS1Ce7mdMBG7KIw&pi=0NOHfY3XRfGM6" 
+                width="100%" 
+                height="380" 
+                frameBorder="0" 
+                allowfullscreen="" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+            </iframe>
+        </div>
+        
+        <h2>favourite snaps of my man...</h2>
+        <div class="collage-grid">
+            <img src="images/photo1.jpg" alt="A photo of us">
+            <img src="images/photo2.jpg" alt="favourite fit of you ">
+            <img src="images/photo3.jpg" alt="this is my favorite up until today.">
+            <img src="images/photo4.jpg" alt="my favourite work picture">
+            <img src="images/photo5.jpg" alt="A silly photo">
+            <img src="images/photo6.jpg" alt="A photo from vacation">
+            <video width="320" height="240" autoplay muted src="images/VID-20250321-WA0561.mp4"></video>
+        </div>
+    </div>
+
+    <script src="console-msg.js"></script>
+
+    <script>
+        // Make the coupons clickable
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Find all elements with the class "coupon"
+            const allCoupons = document.querySelectorAll('.coupon');
+            
+            // 2. Loop through each coupon
+            allCoupons.forEach(coupon => {
+                
+                // 3. Add a 'click' event listener to each one
+                coupon.addEventListener('click', () => {
+                    
+                    // 4. Check if it's already redeemed (so he can't click it twice)
+                    if (!coupon.classList.contains('redeemed')) {
+                        
+                        // 5. If not, add the "redeemed" class (this triggers your new CSS)
+                        coupon.classList.add('redeemed');
+                        
+                        // 6. Find the <p> tag inside *this* coupon and change its text
+                        const p = coupon.querySelector('p');
+                        if (p) {
+                            p.innerHTML = '<strong>VOUCHER REDEEMED!</strong><br>(noted captain.your lady at your service 😉)';
+                        }
+                        
+                        // 7. (Optional) Change the H3 tag text
+                        const h3 = coupon.querySelector('h3');
+                        if (h3) {
+                            h3.textContent = 'REDEEMED';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+    </body> </html>
+</body>
+</html>

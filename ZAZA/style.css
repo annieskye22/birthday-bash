@@ -1,0 +1,232 @@
+/* === General Styles === */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #282c34; /* Dark mode background */
+    color: #f0f0f0;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* === PAGE 1: TERMINAL STYLES (Idea 1) === */
+.terminal-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.terminal-window {
+    width: 100%;
+    max-width: 700px;
+    height: 450px;
+    background-color: #1e1e1e; /* Darker terminal bg */
+    border: 1px solid #555;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-header {
+    background-color: #333;
+    padding: 8px 12px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #ddd;
+}
+
+#terminal-content {
+    padding: 15px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #0f0; /* Classic green text */
+    flex-grow: 1;
+    overflow-y: auto; /* Allow scrolling */
+}
+
+#typed-text {
+    white-space: pre-wrap; /* Allows newlines from the JS string */
+}
+
+.prompt-line {
+    display: flex;
+}
+
+.prompt {
+    color: #0f0;
+    margin-right: 10px;
+}
+
+#terminal-input {
+    background: none;
+    border: none;
+    color: #0f0; /* Green input text */
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 16px;
+    flex-grow: 1;
+    width: 100%;
+}
+
+#terminal-input:focus {
+    outline: none;
+}
+
+#terminal-history div {
+    margin-top: 5px;
+    color: #ddd; /* History text color */
+    word-break: break-all; /* Prevents long text from overflowing */
+}
+
+
+/* === PAGE 2: REWARD PAGE STYLES === */
+.container {
+    max-width: 900px; /* Made it wider for the new content */
+    width: 90%;
+    margin: 40px auto; /* Added margin for non-centered layout */
+    text-align: center;
+    background-color: #3a3f4b;
+    padding: 20px 40px 40px 40px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    color: #61dafb; /* A nice "React" blue */
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #f0f0f0;
+    border-bottom: 2px solid #61dafb;
+    padding-bottom: 8px;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    display: inline-block;
+}
+
+/* Message Block */
+.message {
+    text-align: left;
+    background-color: #282c34;
+    padding: 25px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* Stats Dashboard (Idea 5) */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+}
+
+.stat-card {
+    background-color: #282c34;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card h3 {
+    margin-top: 0;
+    font-size: 16px;
+    color: #61dafb;
+    text-transform: uppercase;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* Gift Coupons (Idea 4) */
+.coupon-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Stack on mobile */
+    gap: 20px;
+}
+
+.coupon {
+    background-color: #f4f4f4;
+    color: #282c34; /* Dark text on light bg */
+    padding: 20px;
+    border-radius: 10px;
+    text-align: left;
+    border-left: 10px dashed #4CAF50;
+    position: relative;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer; /* Makes the mouse turn into a hand pointer */
+    transition: all 0.3s ease; /* Smooth transition for hover/click */
+}
+
+.coupon h3 {
+    margin-top: 0;
+    color: #333;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 10px;
+}
+
+.coupon p {
+    font-size: 18px;
+}
+
+.coupon:hover {
+    transform: scale(1.03); /* Slightly enlarges the coupon on hover */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+.coupon.redeemed {
+    background-color: #555; /* Dark gray background */
+    border-left-color: #999;
+    color: #aaa;
+    text-decoration: line-through; /* Puts a line through the text */
+    cursor: default; /* Changes cursor back from a hand */
+    transform: scale(1); /* Resets the scale */
+}
+
+/* This makes the inner text gray too */
+.coupon.redeemed h3,
+.coupon.redeemed p {
+    color: #aaa;
+}
+
+/* Add responsive columns for coupons on wider screens */
+@media (min-width: 768px) {
+    .coupon-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
+/* Spotify Embed (Idea 6) */
+.spotify-embed {
+    margin-top: 30px;
+    border-radius: 12px;
+    overflow: hidden; /* Ensures the iframe respects the border-radius */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Collage (Original) */
+.collage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.collage-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.collage-grid img:hover {
+    transform: scale(1.05);
+}
